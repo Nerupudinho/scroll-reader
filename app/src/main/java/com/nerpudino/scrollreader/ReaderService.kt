@@ -347,7 +347,7 @@ class ReaderService : AccessibilityService(), FloatingControls.Listener {
                 toast("Couldn't find an app on screen")
                 return@postDelayed
             }
-            val reads = TextCollector.collect(root, statusBarHeight(), 0, Prefs.skipControls(this))
+            val reads = TextCollector.collect(root, statusBarHeight(), 0, Prefs.skipControls(this), Prefs.readImages(this))
             diag("--- SCREEN RECORD: ${root.packageName} (v${BuildConfig.VERSION_NAME}, " +
                 "skip buttons=${Prefs.skipControls(this)}) ---\n" + ScreenDump.dump(root) +
                 "\nWould read ${reads.size} blocks:\n" +
@@ -478,7 +478,7 @@ class ReaderService : AccessibilityService(), FloatingControls.Listener {
 
     /** Text on the current screen that wasn't on the previous two screens. */
     private fun collectScreen(s: Session, root: AccessibilityNodeInfo): List<Line> {
-        val items = TextCollector.collect(root, statusBarHeight(), s.batch, Prefs.skipControls(this))
+        val items = TextCollector.collect(root, statusBarHeight(), s.batch, Prefs.skipControls(this), Prefs.readImages(this))
         val texts = items.map { it.text }
         val fresh = items.filter { it.text !in s.seen }
         s.seen = s.previousTexts + texts
@@ -500,6 +500,7 @@ class ReaderService : AccessibilityService(), FloatingControls.Listener {
         val id = "${s.id}:${++s.utterances}"
         s.speakingId = id
         s.speakBase = s.offset
+        diag("Reading #$id: " + text.take(80))
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
     }
 

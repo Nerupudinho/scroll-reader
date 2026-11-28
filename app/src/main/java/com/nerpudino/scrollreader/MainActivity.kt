@@ -101,7 +101,14 @@ class MainActivity : Activity() {
             isChecked = Prefs.skipControls(this@MainActivity)
             setOnCheckedChangeListener { _, checked -> Prefs.setSkipControls(this@MainActivity, checked) }
         })
-        col.addView(body("Doesn't read things like Reply, Forward, Archive, Delete, Mark unread or Gemini. It only skips what the app itself marks as a button or icon, so all the text is still read.").also { it.alpha = 0.7f })
+        col.addView(body("Doesn't read app buttons and tabs like Reply, Forward, Archive, Unsubscribe or Chat. In email bodies and web pages, links are still read so sentences stay whole.").also { it.alpha = 0.7f })
+
+        col.addView(Switch(this).apply {
+            text = "Read image descriptions"
+            isChecked = Prefs.readImages(this@MainActivity)
+            setOnCheckedChangeListener { _, checked -> Prefs.setReadImages(this@MainActivity, checked) }
+        })
+        col.addView(body("Image names that are just file names or codes (like IMG_8823) are never read. Turn this off to skip images completely.").also { it.alpha = 0.7f })
 
         col.addView(Switch(this).apply {
             text = "Keep screen on while reading"

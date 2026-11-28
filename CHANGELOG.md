@@ -3,6 +3,17 @@
 Every release bumps `versionName` (semver) and `versionCode` in `app/build.gradle.kts`.
 Each version is published as GitHub release `v<version>` with `ScrollReader-v<version>.apk`.
 
+## v1.7.0 (2026-11-28)
+
+### Fixed
+- Gmail's Reply, Forward, bottom tabs (Chat/Meet), Unsubscribe and similar app controls were still read. In an app's own screens, any tappable element whose whole text is 3 words or fewer is now treated as a control and skipped. Links inside email bodies and web pages are still read.
+- Image names that are file names or codes ("IMG_8823", "a7f3e2b9.png") are no longer read aloud.
+- Share log failed silently because the log was too large; it now shares the newest part.
+
+### Added
+- Setting: "Read image descriptions" (on by default; meaningful descriptions only).
+- The diagnostics log now records the text of each block as it is read.
+
 ## v1.6.1 (2026-10-28)
 
 ### Fixed

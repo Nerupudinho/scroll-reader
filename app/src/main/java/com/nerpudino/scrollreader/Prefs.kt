@@ -13,6 +13,7 @@ object Prefs {
     private const val KEY_VOICE_CHANNEL = "voice_channel"
     private const val KEY_SKIP_CONTROLS = "skip_controls"
     private const val KEY_DOCK = "dock_side"
+    private const val KEY_READ_IMAGES = "read_images"
 
     const val DOCK_NONE = "none"
     const val DOCK_LEFT = "left"
@@ -59,6 +60,11 @@ object Prefs {
     fun skipControls(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_SKIP_CONTROLS, true)
     fun setSkipControls(ctx: Context, value: Boolean) =
         prefs(ctx).edit().putBoolean(KEY_SKIP_CONTROLS, value).apply()
+
+    /** Read meaningful image descriptions (file-name/code labels are never read). */
+    fun readImages(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_READ_IMAGES, true)
+    fun setReadImages(ctx: Context, value: Boolean) =
+        prefs(ctx).edit().putBoolean(KEY_READ_IMAGES, value).apply()
 
     fun bubbleX(ctx: Context, default: Int): Int = prefs(ctx).getInt(KEY_BUBBLE_X, default)
     fun bubbleY(ctx: Context, default: Int): Int = prefs(ctx).getInt(KEY_BUBBLE_Y, default)

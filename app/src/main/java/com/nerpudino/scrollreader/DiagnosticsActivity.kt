@@ -220,14 +220,24 @@ class DiagnosticsActivity : Activity() {
     }
 
     private fun shareLog() {
-        val text = DiagLog.read(this)
-        startActivity(Intent.createChooser(
-            Intent(Intent.ACTION_SEND)
-                .setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "Scroll Reader audio log v${BuildConfig.VERSION_NAME}")
-                .putExtra(Intent.EXTRA_TEXT, text),
-            "Share audio log"
-        ))
+        var text = DiagLog.read(this)
+        if (text.length > 60_000) {
+            val tail = text.takeLast(60_000)
+            val nl = tail.indexOf('\n')
+            text = "(Newest part of the log only. Use Copy log for all of it.)\n" +
+                if (nl >= 0) tail.substring(nl + 1) else tail
+        }
+        try {
+            startActivity(Intent.createChooser(
+                Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, "Scroll Reader audio log v${BuildConfig.VERSION_NAME}")
+                    .putExtra(Intent.EXTRA_TEXT, text),
+                "Share audio log"
+            ))
+        } catch (e: Exception) {
+            toast("Couldn't share the log: ${e.message}")
+        }
     }
 
     private fun copyLog() {
